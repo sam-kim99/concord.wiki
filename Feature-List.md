@@ -1,8 +1,8 @@
 Concord, a Discord clone, is a messaging platform where users are able to create a variety of servers and text channels, message other users in real-time in text channels, and engage in direct messaging with friends, fostering seamless communication and collaboration within the community.
 
-## 1.  Hosting
+### 1.  Hosting
 
-## 2.  Account creation, login, and guest/demo login
+### 2.  Account creation, login, and guest/demo login
 
 +  Users will be able to sign up, sign in, sign out
 +  Users will be able to login with a demo account to view the site
