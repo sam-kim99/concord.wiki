@@ -12,9 +12,9 @@
 | session_token   | string    | not null, indexed, unique |
 | created_at      | datetime  | not null                  |
 | updated_at      | datetime  | not null                  |
-+ has_many `messages`
-+ has_many `friends` `through: :friendships`
-+ has_many `channels` and `servers` `through: :memberships`
++ has many `messages`
++ has many `friends` `through: :friendships`
++ has many `channels` and `servers` `through: :memberships`
 
 ## `messages`
 
@@ -26,8 +26,8 @@
 | body        | text      | not null              |
 | created_at  | datetime  | not null              |
 | updated_at  | datetime  | not null              |
-+ belongs_to `user`
-+ belongs_to `channel`
++ belongs to `user`
++ belongs to `channel`
 
 ## `friendships`
 
@@ -38,8 +38,8 @@
 | recipient_id | bigint    | not null, foreign_key: { to_table: :users } |
 | created_at   | datetime  | not null                                    |
 | updated_at   | datetime  | not null                                    |
-+ belongs_to `sender`, referenced by `user_id`
-+ belongs_to `recipient`, referenced by `user_id`
++ belongs to `sender`, referenced by `user_id`
++ belongs to `recipient`, referenced by `user_id`
 
 ## `servers`
 
@@ -50,9 +50,9 @@
 | title       | string    | not null                                    |
 | created_at  | datetime  | not null                                    |
 | updated_at  | datetime  | not null                                    |
-+ has_many `channels`
-+ belongs_to `owner`, referenced by `user_id`
-+ has_many `memberships`
++ has many `channels`
++ belongs to `owner`, referenced by `user_id`
++ has many `memberships`
 
 ## `channels`
 
@@ -64,10 +64,10 @@
 | server_id   | bigint    | not null                                      |
 | created_at  | datetime  | not null                                      |
 | updated_at  | datetime  | not null                                      |
-+ belongs_to `owner`, referenced by `user_id`
-+ belongs_to `server`
-+ has_many `messages`
-+ has_many `memberships`
++ belongs to `owner`, referenced by `user_id`
++ belongs to `server`
++ has many `messages`
++ has many `memberships`
 
 ## `memberships`
 
