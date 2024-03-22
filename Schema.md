@@ -23,7 +23,7 @@
 | id          | bigint    | not null, primary key |
 | channel_id  | bigint    | not null, foreign_key |
 | user_id     | bigint    | not null, foreign_key |
-| body        | text      | not null              |
+| content        | text      | not null              |
 | created_at  | datetime  | not null              |
 | updated_at  | datetime  | not null              |
 + belongs to `user`
