@@ -2,18 +2,19 @@
 
 ## `users`
 
-| column name     | data type | details                   |
-|-----------------|-----------|---------------------------|
-| id              | bigint    | not null, primary key     |
-| username        | string    | not null, indexed, unique |
-| email           | string    | not null, indexed, unique |
-| password_digest | string    | not null                  |
-| session_token   | string    | not null, indexed, unique |
-| created_at      | datetime  | not null                  |
-| updated_at      | datetime  | not null                  |
-+ has many `messages`
-+ has many `friends` `through: :friendships`
-+ has many `channels` and `servers` `through: :memberships`
+| Column Name     | Data Type | Constraints  |
+|-----------------|-----------|--------------|
+| id              | integer   | Primary Key  |
+| username        | string    | Not Null     |
+| email           | string    | Not Null     |
+| password_digest | string    | Not Null     |
+| created_at      | datetime  | Not Null     |
+| updated_at      | datetime  | Not Null     |
+- has_many Memberships
+- has_many Messages
+- has_many DirectMessages (as sender)
+- has_many Friendships
+- has_many Servers (as owner)
 
 ## `messages`
 
