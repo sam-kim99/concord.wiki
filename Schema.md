@@ -16,69 +16,72 @@
 - has_many Friendships
 - has_many Servers (as owner)
 
-## `messages`
-
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | bigint    | not null, primary key |
-| channel_id  | bigint    | not null, foreign_key |
-| user_id     | bigint    | not null, foreign_key |
-| content        | text      | not null              |
-| created_at  | datetime  | not null              |
-| updated_at  | datetime  | not null              |
-+ belongs to `user`
-+ belongs to `channel`
-
-## `friendships`
-
-| column name  | data type | details                                     |
-|--------------|-----------|---------------------------------------------|
-| id           | bigint    | not null, primary key                       |
-| sender_id    | bigint    | not null, foreign_key: { to_table: :users } |
-| recipient_id | bigint    | not null, foreign_key: { to_table: :users } |
-| created_at   | datetime  | not null                                    |
-| updated_at   | datetime  | not null                                    |
-+ belongs to `sender`, referenced by `user_id`
-+ belongs to `recipient`, referenced by `user_id`
-
 ## `servers`
-
-| column name | data type | details                                     |
-|-------------|-----------|---------------------------------------------|
-| id          | bigint    | not null, primary key                       |
-| owner_id    | bigint    | not null, foreign_key: { to_table: :users } |
-| title       | string    | not null                                    |
-| created_at  | datetime  | not null                                    |
-| updated_at  | datetime  | not null                                    |
-+ has many `channels`
-+ belongs to `owner`, referenced by `user_id`
-+ has many `memberships`
-
-## `channels`
-
-| column name | data type | details                                       |
-|-------------|-----------|-----------------------------------------------|
-| id          | bigint    | not null, primary key                         |
-| title       | string    | not null                                      |
-| owner_id    | bigint    | not null, foreign_key: { to_table: :users }   |
-| server_id   | bigint    | not null                                      |
-| created_at  | datetime  | not null                                      |
-| updated_at  | datetime  | not null                                      |
-+ belongs to `owner`, referenced by `user_id`
-+ belongs to `server`
-+ has many `messages`
-+ has many `memberships`
+| Column Name | Data Type | Constraints  |
+|-------------|-----------|--------------|
+| id          | integer   | Primary Key  |
+| name        | string    | Not Null     |
+| owner_id    | integer   | Foreign Key, Not Null |
+| created_at  | datetime  | Not Null     |
+| updated_at  | datetime  | Not Null     |
+- has_many Memberships
+- has_many Channels
+- belongs_to User (as owner)
 
 ## `memberships`
+| Column Name | Data Type | Constraints  |
+|-------------|-----------|--------------|
+| id          | integer   | Primary Key  |
+| user_id     | integer   | Foreign Key  |
+| server_id   | integer   | Foreign Key  |
+| admin       | boolean   | Default: false |
+| created_at  | datetime  | Not Null     |
+| updated_at  | datetime  | Not Null     |
+- belongs_to User
+- belongs_to Server
 
-| column name     | data type | details                                                 |
-|-----------------|-----------|---------------------------------------------------------|
-| id              | bigint    | not null, primary key                                   |
-| user_id         | bigint    | not null, foreign_key                                   |
-| membership_type | string    | not null                                                |
-| membership_id   | bigint    | not null, unique: { scope: :user_id, :membership_type } |
-| created_at      | datetime  | not null                                                |
-| updated_at      | datetime  | not null                                                |
-+ belongs to `user`
-+ belongs to `channel`
-+ belongs to `server`
+## `channels`
+| Column Name | Data Type | Constraints  |
+|-------------|-----------|--------------|
+| id          | integer   | Primary Key  |
+| name        | string    | Not Null     |
+| server_id   | integer   | Foreign Key  |
+| created_at  | datetime  | Not Null     |
+| updated_at  | datetime  | Not Null     |
+- belongs_to Server
+- has_many Messages
+
+## `messages`
+| Column Name | Data Type | Constraints  |
+|-------------|-----------|--------------|
+| id          | integer   | Primary Key  |
+| user_id     | integer   | Foreign Key  |
+| channel_id  | integer   | Foreign Key  |
+| content     | text      | Not Null     |
+| created_at  | datetime  | Not Null     |
+| updated_at  | datetime  | Not Null     |
+- belongs_to User
+- belongs_to Channel
+
+## `directmessages`
+| Column Name | Data Type | Constraints  |
+|-------------|-----------|--------------|
+| id          | integer   | Primary Key  |
+| sender_id   | integer   | Foreign Key  |
+| receiver_id | integer   | Foreign Key  |
+| content     | text      | Not Null     |
+| created_at  | datetime  | Not Null     |
+| updated_at  | datetime  | Not Null     |
+- belongs_to User (as sender)
+- belongs_to User (as receiver)
+
+## `friendships`
+| Column Name | Data Type | Constraints  |
+|-------------|-----------|--------------|
+| id          | integer   | Primary Key  |
+| user_id     | integer   | Foreign Key  |
+| friend_id   | integer   | Foreign Key  |
+| created_at  | datetime  | Not Null     |
+| updated_at  | datetime  | Not Null     |
+- belongs_to User
+- belongs_to User (as friend)
