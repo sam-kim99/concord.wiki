@@ -21,7 +21,7 @@
 |-------------|-----------|--------------|
 | id          | integer   | primary key  |
 | name        | string    | not null     |
-| owner_id    | integer   | foreign key, kot null |
+| owner_id    | integer   | foreign key, not null |
 | created_at  | datetime  | not null     |
 | updated_at  | datetime  | not null     |
 - has many Memberships
