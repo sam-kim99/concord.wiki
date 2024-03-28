@@ -69,6 +69,7 @@
 | id          | integer   | primary key  |
 | user_id     | integer   | foreign key  |
 | friend_id   | integer   | foreign key  |
+| status      | string    | default: 'pending'|
 | created_at  | datetime  | not null     |
 | updated_at  | datetime  | not null     |
 - belongs to User
