@@ -39,14 +39,31 @@
         "id": 1,
         "name": "general",
         "server_id": 1,
+      },
+      "2": {
+        "id": 2,
+        "name": "conversation",
+        "owner_id": 1,
+       }
+    },
+    "messages": {
+    "1": {
+      "id": 1,
+      "user_id": 1,
+      "channel_id": 1,
+      "content": "happy to be here!"
       }
     },
-    "messages": {},
-    "directmessages": {},
-    "friendships": {}
+    "friendships": {
+    "1": {
+      "id": 1,
+      "user_id": 1,
+      "friend_id": 2,
+      "status": "approved"
+      }
+    }
   },
   "ui": {
-    "loading": false,
     "modal": false
   },
   "errors": {},
