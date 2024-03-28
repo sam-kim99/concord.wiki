@@ -60,8 +60,8 @@
 | content     | text      | not null     |
 | created_at  | datetime  | not null     |
 | updated_at  | datetime  | not null     |
-- belongs_to User
-- belongs_to Channel
+- belongs to User
+- belongs to Channel
 
 ## `friendships`
 | Column Name | Data Type | Constraints  |
@@ -72,5 +72,4 @@
 | status      | string    | default: 'pending'|
 | created_at  | datetime  | not null     |
 | updated_at  | datetime  | not null     |
-- belongs to User
-- belongs to User (as friend)
+- belongs to User (user_id & friend_id)
