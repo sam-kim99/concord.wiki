@@ -13,7 +13,6 @@
 | updated_at      | datetime  | not null     |
 - has many Memberships
 - has many Messages
-- has many DirectMessages (as sender)
 - has many Friendships
 - has many Servers (as owner)
 
@@ -63,18 +62,6 @@
 | updated_at  | datetime  | not null     |
 - belongs_to User
 - belongs_to Channel
-
-## `directmessages`
-| Column Name | Data Type | Constraints  |
-|-------------|-----------|--------------|
-| id          | integer   | primary key  |
-| sender_id   | integer   | foreign key  |
-| receiver_id | integer   | foreign key  |
-| content     | text      | not null     |
-| created_at  | datetime  | not null     |
-| updated_at  | datetime  | not null     |
-- belongs to User (as sender)
-- belongs to User (as receiver)
 
 ## `friendships`
 | Column Name | Data Type | Constraints  |
