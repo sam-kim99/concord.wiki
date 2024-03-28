@@ -46,10 +46,12 @@
 | id          | integer   | primary key  |
 | name        | string    | not null     |
 | server_id   | integer   | foreign key  |
+| owner_id    | integer   | foreign key  |
 | created_at  | datetime  | not null     |
 | updated_at  | datetime  | not null     |
 - belongs to Server
 - has many Messages
+- channel will have owner_id if it is a DM between two friends
 
 ## `messages`
 | Column Name | Data Type | Constraints  |
